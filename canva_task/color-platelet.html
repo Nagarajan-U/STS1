@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Colors List Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        /* Container grid to display the colors nicely */
+        .color-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        /* Individual color row styling */
+        .color-item {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 10px solid transparent; /* Will change dynamically */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 200px;
+        }
+        .color-name {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+        .color-hex {
+            color: #666;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Full List of Colors</h1>
+    
+    <div id="colorContainer" class="color-list">Loading colors...</div>
+
+    <script>
+       const STORAGE_KEY = "color_palette_data";
+const API_URL = "https://reqres.in/api/unknown";
+
+// Orchestrator function to handle storage saving and loading
+async function manageColorStorage() {
+    // ------------------------------------------------------------
+    // TASK 4: Load the color values from the same key in localStorage
+    // ------------------------------------------------------------
+    const cachedColors = localStorage.getItem(STORAGE_KEY);
+
+    if (cachedColors) {
+        // Data found! Parse the string back into a usable JavaScript Array
+        const colorsList = JSON.parse(cachedColors);
+        
+        console.log("Task 4 Completed! Colors loaded from localStorage key:", STORAGE_KEY);
+        console.log("Loaded data:", colorsList);
+        
+        // You can now pass this data to a rendering function
+        return colorsList;
+    } 
+    
+    // ------------------------------------------------------------
+    // TASK 3: Fetch from API and store the list to a key in localStorage
+    // ------------------------------------------------------------
+    else {
+        console.log("Cache empty. Fetching fresh data from API...");
+        try {
+            const response = await fetch(API_URL);
+            const payload = await response.json();
+            const colorsList = payload.data; // This is the raw array of colors
+
+            // Convert the array to a JSON string and store it using our key
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(colorsList));
+            
+            console.log("Task 3 Completed! Full color list stored to localStorage under key:", STORAGE_KEY);
+            return colorsList;
+
+        } catch (error) {
+            console.error("Error managing color sequence:", error);
+        }
+    }
+}
+
+// Run the execution block
+manageColorStorage();       
+    </script>
+</body>
+</html>

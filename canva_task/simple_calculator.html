@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .calculator{
+            align-items: center;
+            width: 500px;
+            height: 300px;
+            border: 1px solid black;
+            justify-content: center;
+            margin: 0 auto;
+            padding: 50px;
+        }
+        .btn{
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .result{
+            margin: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Simple Calculator</h1>
+        <p>Use the functions in the console to perform calculations.</p>
+        <div id="calculator-ui">
+            <label>Enter number 1:</label>
+            <input type="number" id="num1">
+            <br><br>
+            <label>Enter number 2:</label>
+            <input type="number" id="num2">
+            <br>    
+            <button onclick="handleUI('add')" class="btn">Add</button>
+            <button onclick="handleUI('subtract')" class="btn">Subtract</button>
+            <button onclick="handleUI('multiply')" class="btn">Multiply</button>
+            <button onclick="handleUI('divide')" class="btn">Divide</button>
+            <div class="result" id="output"></div>
+        </div>
+    </div>
+
+    <script src="simple_calculator.js"></script>
+</body>
+</html>

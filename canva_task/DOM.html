@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="king">Welcome to the World of king naga</p>
+    <button onclick="change()">Click here to change the colour of text</button>
+    <br>
+    <form>
+        <label for="fname">First name:</label><br>
+        <input type="text" id="fname" name="fname"><br>
+        <label for="lname">Last name:</label><br>
+        <input type="text" id="lname" name="lname"><br><br>
+        <button type="submit" id="btn">Submit</button>
+        <p id="result"></p>
+    </form>
+    <br>
+    <a href="https://www.google.com" id="google">Google</a>
+    <a href="https://www.facebook.com" id="facebook">Facebook</a>
+    <a href="https://www.instagram.com" id="instagram">Instagram</a>
+    <button id="show">Check Links</button>
+    <p id="first-link"></p>
+    <p id="middle-link"></p>
+    <p id="last-link"></p>
+</body>
+</html>
+
+
+<script>
+    function change(){
+        document.getElementById("king").style.color="Blue";
+        document.getElementById("king").style.fontSize="30px";
+        document.getElementById("king").style.fontFamily="Arial";  
+    }
+
+     let btn=document.getElementById("btn")
+     btn.addEventListener('click',function(e){
+            e.preventDefault();
+            let fname=document.getElementById("fname").value
+            let lname=document.getElementById("lname").value
+
+            console.log(fname,lname)
+            document.getElementById("result").innerHTML=`Welcome ${fname} ${lname} to the world of DOM`
+        })
+
+    let btn1=document.getElementById("show");
+
+    btn1.addEventListener('click',function(){
+        let alllinks = document.links
+
+        let totalcount = alllinks.length
+
+       if (totalcount > 0) {
+                // 3. Get the href of the first link (index 0)
+                const firstHref = alllinks[0].href;
+                
+                // 4. Get the href of the last link (index length - 1)
+                const lastHref = alllinks[totalcount - 1].href;
+
+                // 5. Display the results on the page
+                document.getElementById("first-link").innerHTML = `Total number of links: ${totalcount}`;
+                document.getElementById("first-link").innerHTML += `<br>First link: ${firstHref}`;
+                document.getElementById("middle-link").innerHTML = `Middle link: ${alllinks[Math.floor(totalcount / 2)].href}`;
+                document.getElementById("last-link").innerHTML = `Last link: ${lastHref}`;
+       }
+    });
+</script>

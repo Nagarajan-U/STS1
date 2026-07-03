@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let a = parseInt(prompt("Enter the number A"))
+        let oper = prompt("Enter the operation +,-,*,/,%")
+        let b = parseInt(prompt("Enter the number B"))
+        switch (oper) {
+            case '+':
+                console.log("Result",a+b)
+                break;
+            
+            case '-':
+                console.log("Result",a-b)
+                break;
+            
+            case '*':
+                console.log("Result",a*b)
+                break;
+
+            case '/':
+                console.log("Result",a/b)
+                break;
+
+            case '%':
+                console.log("Result",a%b)
+                break;
+
+            default:
+                alert("Please enter a valid choice")
+                break;
+        }
+    </script>
+</body>
+</html>

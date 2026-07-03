@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 3 - Enterprise Task Infrastructure</title>
+  <style>
+    :root {
+      --primary-blue: #1e3a8a;
+      --bg-default: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #334155;
+      --bg-urgent: #fef2f2;
+      --border-urgent: #ef4444;
+      --text-urgent: #991b1b;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8fafc;
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2, h3 {
+      color: var(--primary-blue);
+      margin-bottom: 16px;
+    }
+
+    .form-container {
+      background: var(--bg-default);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      width: 100%;
+      max-width: 550px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.85em;
+      font-weight: bold;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .submit-btn {
+      background-color: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .list-container {
+      width: 100%;
+      max-width: 550px;
+    }
+
+    #currentTasksList {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .task-card {
+      background-color: var(--bg-default);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .task-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .task-card.priority-urgent {
+      background-color: var(--bg-urgent) !important;
+      border-color: var(--border-urgent) !important;
+    }
+
+    .task-card.priority-urgent h4 {
+      color: var(--text-urgent);
+    }
+
+    .task-content h4 {
+      margin: 0 0 6px 0;
+      font-size: 1.1em;
+    }
+
+    .task-content p {
+      margin: 0 0 10px 0;
+      font-size: 0.95em;
+      color: #64748b;
+    }
+
+    .meta-grid {
+      font-size: 0.85em;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 0.8em;
+      font-weight: bold;
+      border-radius: 4px;
+      background-color: #e2e8f0;
+      margin-right: 6px;
+    }
+
+    .task-card.priority-urgent .badge {
+      background-color: #fee2e2;
+      color: var(--text-urgent);
+    }
+
+    .actions-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delete-btn {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85em;
+    }
+
+    .delete-btn:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Enterprise Production Task Engine</h2>
+
+  <div class="form-container">
+    <h3 id="formActionHeader">Add New Task Spec</h3>
+    <form id="taskForm" onsubmit="handleFormSubmit(event)" novalidate>
+      <input type="hidden" id="editingTaskId" value="">
+      
+      <div class="form-group">
+        <label for="taskName">Task Name</label>
+        <input type="text" id="taskName">
+        <div class="error-msg" id="taskNameError">Name must be at least 5 characters long</div>
+      </div>
+
+      <div class="form-group">
+        <label for="taskDescription">Description</label>
+        <textarea id="taskDescription" rows="2"></textarea>
+        <div class="error-msg" id="taskDescriptionError">Description must be at least 5 characters long</div>
+      </div>
+
+      <div class="form-group">
+        <label for="taskAssignedTo">Assigned To</label>
+        <input type="text" id="taskAssignedTo">
+        <div class="error-msg" id="taskAssignedToError">Assignee must be at least 5 characters long</div>
+      </div>
+
+      <div class="form-group">
+        <label for="taskDueDate">Due Date</label>
+        <input type="date" id="taskDueDate">
+        <div class="error-msg" id="taskDueDateError">Please choose a valid execution date</div>
+      </div>
+
+      <div class="form-group">
+        <label for="taskStatus">Status & Priority</label>
+        <select id="taskStatus">
+          <option value="LOW">LOW</option>
+          <option value="MEDIUM" selected>MEDIUM</option>
+          <option value="URGENT">URGENT</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Save</button>
+    </form>
+  </div>
+
+  <div class="list-container">
+    <h3>Task Implementation Pipeline</h3>
+    <div id="currentTasksList"></div>
+  </div>
+
+  <script>
+    /**
+     * Standard JSON-serializable model for Task metadata representation.
+     */
+    class Task {
+      constructor(id, name, description, assignedTo, dueDate, status) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.assignedTo = assignedTo;
+        this.dueDate = dueDate;
+        this.status = status; // Represents task priority level map
+      }
+    }
+
+    /**
+     * Orchestrates logical system modifications, localStorage syncing, and state changes.
+     */
+    class TaskManager {
+      constructor() {
+        this.tasks = [];
+        this.currentId = 1;
+      }
+
+      addTask(name, description, assignedTo, dueDate, status) {
+        const task = new Task(this.currentId, name, description, assignedTo, dueDate, status);
+        this.tasks.push(task);
+        this.currentId++;
+        this.saveToLocalStorage();
+        this.renderTasks();
+        return task;
+      }
+
+      deleteTask(id) {
+        const targetId = Number(id);
+        this.tasks = this.tasks.filter(t => t.id !== targetId);
+        this.saveToLocalStorage();
+        this.renderTasks();
+      }
+
+      updateTask(id, name, description, assignedTo, dueDate, status) {
+        const targetId = Number(id);
+        const task = this.tasks.find(t => t.id === targetId);
+        if (task) {
+          task.name = name;
+          task.description = description;
+          task.assignedTo = assignedTo;
+          task.dueDate = dueDate;
+          task.status = status;
+          this.saveToLocalStorage();
+          this.renderTasks();
+          return task;
+        }
+        return null;
+      }
+
+      assignTo(id, assignee) {
+        const task = this.tasks.find(t => t.id === Number(id));
+        if (task) {
+          task.assignedTo = assignee;
+          this.saveToLocalStorage();
+          this.renderTasks();
+        }
+      }
+
+      saveToLocalStorage() {
+        localStorage.setItem('tasks_state', JSON.stringify(this.tasks));
+        localStorage.setItem('current_id_state', String(this.currentId));
+      }
+
+      loadFromLocalStorage() {
+        const storedTasks = localStorage.getItem('tasks_state');
+        const storedId = localStorage.getItem('current_id_state');
+        
+        if (storedTasks) {
+          this.tasks = JSON.parse(storedTasks);
+        }
+        if (storedId) {
+          this.currentId = Number(storedId);
+        }
+        this.renderTasks();
+      }
+
+      renderTasks() {
+        const listGroup = document.getElementById('currentTasksList');
+        if (!listGroup) return;
+        
+        listGroup.innerHTML = '';
+
+        this.tasks.forEach(task => {
+          const card = document.createElement('div');
+          card.className = `task-card ${task.status === 'URGENT' ? 'priority-urgent' : ''}`;
+          card.setAttribute('onclick', `handleCardClick(${task.id}, event)`);
+
+          card.innerHTML = `
+            <div class="task-content">
+              <h4>#${task.id} - ${this.escape(task.name)}</h4>
+              <p>${this.escape(task.description)}</p>
+              <div class="meta-grid">
+                <strong>Assigned To:</strong> ${this.escape(task.assignedTo)} | 
+                <strong>Due:</strong> ${task.dueDate}
+              </div>
+              <span class="badge">${task.status}</span>
+            </div>
+            <div class="actions-cluster">
+              <button class="delete-btn" onclick="handleDeleteClick(${task.id}, event)">Delete</button>
+            </div>
+          `;
+          listGroup.appendChild(card);
+        });
+      }
+
+      escape(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+    }
+
+    const manager = new TaskManager();
+
+    // Application Initialization Hookup
+    window.addEventListener('DOMContentLoaded', () => {
+      manager.loadFromLocalStorage();
+    });
+
+    /**
+     * Handles populating form tracking parameters when selecting an active card item.
+     */
+    function handleCardClick(id, event) {
+      const task = manager.tasks.find(t => t.id === id);
+      if (!task) return;
+
+      document.getElementById('editingTaskId').value = task.id;
+      document.getElementById('taskName').value = task.name;
+      document.getElementById('taskDescription').value = task.description;
+      document.getElementById('taskAssignedTo').value = task.assignedTo;
+      document.getElementById('taskDueDate').value = task.dueDate;
+      document.getElementById('taskStatus').value = task.status;
+
+      document.getElementById('formActionHeader').innerText = "Modify Active Task Profile";
+      document.getElementById('submitBtn').innerText = "update";
+    }
+
+    function handleDeleteClick(id, event) {
+      event.stopPropagation(); // Stop click events from bleeding into parent container cards
+      manager.deleteTask(id);
+      resetFormState();
+    }
+
+    /**
+     * Evaluates UI field entries according to technical validation rules.
+     */
+    function validateField(id, condition) {
+      const element = document.getElementById(id);
+      const errorElement = document.getElementById(id + 'Error');
+      if (condition) {
+        errorElement.style.display = 'none';
+        return true;
+      } else {
+        errorElement.style.display = 'block';
+        return false;
+      }
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('taskName').value.trim();
+      const desc = document.getElementById('taskDescription').value.trim();
+      const assignee = document.getElementById('taskAssignedTo').value.trim();
+      const date = document.getElementById('taskDueDate').value;
+      const status = document.getElementById('taskStatus').value;
+      const editId = document.getElementById('editingTaskId').value;
+
+      const isNameValid = validateField('taskName', name.length >= 5);
+      const isDescValid = validateField('taskDescription', desc.length >= 5);
+      const isAssigneeValid = validateField('taskAssignedTo', assignee.length >= 5);
+      const isDateValid = validateField('taskDueDate', date !== '');
+
+      if (!isNameValid || !isDescValid || !isAssigneeValid || !isDateValid) {
+        return;
+      }
+
+      if (editId) {
+        manager.updateTask(editId, name, desc, assignee, date, status);
+      } else {
+        manager.addTask(name, desc, assignee, date, status);
+      }
+
+      resetFormState();
+    }
+
+    function resetFormState() {
+      document.getElementById('editingTaskId').value = '';
+      document.getElementById('taskForm').reset();
+      document.getElementById('formActionHeader').innerText = "Add New Task Spec";
+      document.getElementById('submitBtn').innerText = "save";
+      
+      // Hide error messaging panels completely
+      document.querySelectorAll('.error-msg').forEach(el => el.style.style.display = 'none');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Titans Blog</title>
+    <link rel="stylesheet" href="blog.css">
+    <script src="blog.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        :root{
+            --brand-primary: #6f42c1;   
+            --brand-accent: #ffc107;
+        }
+
+        /* .dark-mode{
+            background-color:var(--dark-neutral);
+            color: var(--dark-color);
+            nav,.nav-links,.nav-,a,.logo,.logo span,header,section,form,.blog-posts-container,.blog-post,.blog-posts{
+                background-color: var(--dark-neutral);
+                color: var(--dark-color);
+            }
+        } */
+
+    </style>
+</head>
+<body class="bg-light">
+        <nav class="navbar navbar-default">
+            <div class="container-fluid">
+                <h2 class="logo grid">Talent <span>Titans</span></h2>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html">Home</a></li>
+                <li class="nav-item"><a href="about.html">About Us</a></li>
+                <li class="nav-item"><a href="contact.html">Contact Us</a></li>
+                <li class="nav-item dropdown bg-default ">
+                    <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">More</a>  
+                    <ul class="dropdown-menu ">
+                        <li class="dropdown-item"><a href="blog.html">Blog</a></li>
+                        <li class="dropdown-item"><a href="resources.html">Resources</a></li>
+                    </ul>
+                </li>
+                <!-- <li class="nav-item"><button onclick="dark()">Dark Mode</button></li> -->
+            </ul>
+            </div>
+        </nav>
+        <header class="hero-section">
+                <h1 id="main-title" class="h1 text-primary">Welcome to Talent Titans Blog</h1>
+                <h1 id="main-title" class="h1 text-primary">The Future of Web Development</h1>
+                <p class="hero-subtitle text-secondary">Empowering Talent, Unleashing Potential</p>
+        </header>
+        <section class="form-section p-5 rounded shadow">
+            <h2 class="h2 text-muted">Add to the Feed</h2>
+            <form id="blog-form">
+                <div class="form-group">
+                    <label for="post-title">Article Title</label>
+                    <input type="text" id="post-title" required placeholder="e.g., Clean Code Mastery">
+                </div>
+                <div class="form-group">
+                    <label for="post-content">Body Content</label>
+                    <textarea id="post-content" rows="3" required placeholder="Share your insights..."></textarea>
+                </div>
+                <button type="submit" class="btn-success">Publish Story</button>
+            </form>
+        </section>
+        <section class="blog-posts">
+            <div class="blog-posts-container container-fluid bg-light p-4 rounded shadow">
+                <div class="blog-post">
+                    <div>
+                        <img src="data:image/jpeg;base64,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" alt="Blog Post Image">
+                    </div>
+                    <span class="post-category">Fundamentals</span>
+                    <h2 id="red">A is for Architecture</h2>
+                    <p>Great web projects start with structural integrity. By implementing semantic HTML5 layouts, robust CSS variables, and zero-null JavaScript pathways, developers can craft user interfaces that scale seamlessly across device profiles.</p>
+                </div>
+                <div class="blog-post">
+                    <div>
+                        <img src="data:image/png;base64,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" alt="Blog Post Image">
+                    </div>
+                    <span class="post-category">Industry Shifts</span>
+                    <h2>The Evolution of Modern Engines</h2>
+                    <p>Web ecosystems are shifting rapidly. Browsers are no longer simple document viewers; they are powerful runtime execution environments capable of processing rich logic, tracking real-time interactive widgets, and maintaining robust client-side storage structures.</p>
+                    <h3>Why JavaScript Still Rules</h3>
+                    <p>Despite the emergence of compiled alternatives, the Document Object Model (DOM) remains the canvas of the web. Mastering standard web APIs empowers developmental scrum units to assemble platforms without relying on heavy third-party framework wrappers.</p>
+                </div>
+            </div>
+        </section>
+            
+
+        <footer>
+            <div class="footer-top">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Talent <span style="color: gold;">Titans</span></h3>
+                    <p>Empowering Talent, Unleashing Potential</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Developer Info</h3>
+                    <ul>
+                        <li>Nagarajan U</li>
+                        <li>Ramkumar</li>
+                        <li>Vicky</li>
+                        <li>Gowtham</li>
+                        <li>Santhosh</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Get in Touch</h3>
+                    <p>For support or assessment feedback:</p>
+                    <a href="mailto:nagarajan17u@gmail.com">Talent_Titans@Scrum_Blog.test</a> 
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Talent Titans. All rights reserved.</p>
+            </div>
+            </div>
+        </footer>
+</body>
+</html>

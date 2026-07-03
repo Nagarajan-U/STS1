@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint Backlog Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Sprint 1 Assessment.css">
+</head>
+<body>
+
+    <div class="container py-5">
+        <header class="mb-5 text-center">
+            <h1 class="display-4 fw-bold text-dark">Sprint Task Manager</h1>
+            <p class="text-muted">Fill out the form blueprint to generate and scale operational sprint tracking cards.</p>
+        </header>
+
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="card p-4 shadow-sm border-0 bg-white sticky-top" style="top: 20px; z-index: 1020;">
+                    <h3 class="h4 text-primary fw-bold mb-4">Create New Task</h3>
+                    
+                    <form id="taskForm" novalidate>
+                        
+                        <div class="mb-3">
+                            <label for="taskName" class="form-label fw-semibold">Task Name</label>
+                            <input type="text" class="form-control" id="taskName" placeholder="e.g., Setup REST Endpoints" required minlength="5">
+                            <div class="invalid-feedback" id="nameError">Please enter a task name (minimum 5 characters).</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="taskDescription" class="form-label fw-semibold">Description</label>
+                            <textarea class="form-control" id="taskDescription" rows="3" placeholder="Provide detailed operational criteria..." required minlength="15"></textarea>
+                            <div class="invalid-feedback" id="descError">Please provide a descriptive explanation (minimum 15 characters).</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="taskAssignedTo" class="form-label fw-semibold">Assigned To</label>
+                            <input type="text" class="form-control" id="taskAssignedTo" placeholder="Developer or Team identifier" required minlength="3">
+                            <div class="invalid-feedback" id="assignError">Please specify a assignee name (minimum 3 characters).</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="taskDueDate" class="form-label fw-semibold">Due Date</label>
+                            <input type="date" class="form-control" id="taskDueDate" required>
+                            <div class="invalid-feedback" id="dateError">Please select a valid deadline date.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="taskStatus" class="form-label fw-semibold">Status</label>
+                            <select class="form-select" id="taskStatus" required>
+                                <option value="" selected disabled>Choose operational state...</option>
+                                <option value="TODO">TODO</option>
+                                <option value="IN PROGRESS">IN PROGRESS</option>
+                                <option value="REVIEW">REVIEW</option>
+                                <option value="DONE">DONE</option>
+                            </select>
+                            <div class="invalid-feedback" id="statusError">Please select an initial monitoring state.</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg fw-bold" type="submit">Add Task</button>
+                            <button class="btn btn-light text-secondary btn-sm" type="reset" id="btnReset">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <h3 class="h4 text-dark fw-bold mb-4">Sprint Board Deck</h3>
+                
+                <div class="row g-4 row-cols-1 row-cols-md-2" id="taskListContainer">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="Sprint 1 Assessment.js"></script>
+</body>
+</html>

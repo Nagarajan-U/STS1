@@ -1,0 +1,16 @@
+/* Default layout and default background color */
+.task-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  width: 300px;
+  transition: background-color 0.3s ease; /* Smooth color transition */
+  background-color: #ffffff; /* Default background color */
+  color: #333333;
+}
+
+/* Modifying class applied dynamically by JavaScript */
+.task-card.priority-urgent {
+  background-color: #ffcccc; /* Red background for urgent state */
+  border-color: #ff4d4d;
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 2 - Task Manager Ecosystem</title>
+  <style>
+    /* Global Reset & Theme Variables */
+    :root {
+      --primary-blue: #1e3a8a;
+      --bg-default: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #334155;
+      --bg-urgent: #fef2f2;
+      --border-urgent: #ef4444;
+      --text-urgent: #991b1b;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8fafc;
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2, h3 {
+      color: var(--primary-blue);
+    }
+
+    /* Form Container Control Layout */
+    .form-container {
+      background: var(--bg-default);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      background-color: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Task Card Container and List Rendering */
+    .list-container {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    #currentTasksList {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .task-card {
+      background-color: var(--bg-default);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      transition: all 0.25s ease;
+    }
+
+    /* Dynamic URGENT Criterion Style State Assignment */
+    .task-card.priority-urgent {
+      background-color: var(--bg-urgent) !important;
+      border-color: var(--border-urgent) !important;
+    }
+
+    .task-card.priority-urgent h4 {
+      color: var(--text-urgent);
+    }
+
+    .task-content h4 {
+      margin: 0 0 8px 0;
+      font-size: 1.1em;
+    }
+
+    .task-content p {
+      margin: 0 0 12px 0;
+      font-size: 0.95em;
+      color: #64748b;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      font-size: 0.8em;
+      font-weight: bold;
+      border-radius: 4px;
+      background-color: #e2e8f0;
+    }
+
+    .task-card.priority-urgent .badge {
+      background-color: #fee2e2;
+      color: var(--text-urgent);
+    }
+
+    .delete-btn {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85em;
+    }
+
+    .delete-btn:hover {
+      background-color: #b91c1c;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Enterprise Task Management Dashboard</h2>
+
+  <div class="form-container">
+    <h3>Create Programmatic Task</h3>
+    <form id="taskForm" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label for="taskTitle">Task Title</label>
+        <input type="text" id="taskTitle" required placeholder="e.g., Fix database index constraints">
+      </div>
+      <div class="form-group">
+        <label for="taskDescription">Description</label>
+        <textarea id="taskDescription" rows="3" required placeholder="Describe the sprint requirements..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="taskPriority">Priority Level</label>
+        <select

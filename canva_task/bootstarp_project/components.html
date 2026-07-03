@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Components</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="container">
+            <ul class="nav">
+                <li class="nav-item"><a class="nav-link" href="index2.html">Home</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <h1 class="mb-4">Bootstrap Components</h1>
+
+        <!-- Buttons -->
+        <h2>Buttons</h2>
+        <div id="red" style="height: 50px;"></div>
+        <button type="button" class="btn btn-primary" onclick="showAlert()">Primary</button>
+        <button type="button" class="btn btn-secondary" onclick="showAlert()">Secondary</button>
+        
+        
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12">
+                    <p>Row And Column Grid Layout</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2 ">
+                    <p>The Left Side</p>
+                </div>
+                <div class="col-8">
+                    <p>The Center Side</p>
+                </div>
+                <div class="col-2">
+                    <p>The Right Side</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <p>Footer</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <form class="form">
+                <h1 class="text-primary text-center">Form</h1>
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required>
+                <label class="form-label">Message</label>
+                <textarea class="form-control mt-3" rows="3" placeholder="Enter your message" required></textarea>
+                <button type="submit" class="btn btn-secondary mt-3">Clear</button>
+                <button type="submit" class="btn btn-success mt-3">Submit</button>
+            </form>
+        </div>
+
+    </div>
+            
+
+
+</body>
+</html>
+
+<script>
+    function showAlert() {
+        document.getElementById("red").innerHTML = 
+        "<div class='container'><div class='row'><div class='col-12'><p class='text-danger d-inline'>Alert, someone pushed the button</p> <button type= 'button' class='btn-close inline' onclick='closeAlert()'></button></div></div></div>";
+        document.getElementById("red").classList.add("alert", "alert-danger");
+    }
+
+    function closeAlert() {
+        document.getElementById("red").innerHTML = "";
+        document.getElementById("red").classList.remove("alert", "alert-danger");
+    }
+</script>

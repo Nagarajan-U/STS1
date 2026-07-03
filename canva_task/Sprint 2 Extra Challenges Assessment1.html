@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title><link rel="stylesheet" href="Sprint 2 Extra Challenges Assessment1.css">
+</head>
+<body>
+  <div class="task-card" id="taskCard">
+  <div class="task-content">
+    <h3>Review System Architecture</h3>
+    <p>Analyze performance bottlenecks and database indexes.</p>
+  </div>
+  
+  <!-- Priority Selection Menu -->
+  <div class="priority-selector">
+    <label for="prioritySelect">Priority:</label>
+    <select id="prioritySelect" onchange="handlePriorityChange(this.value)">
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM" selected>MEDIUM</option>
+      <option value="URGENT">URGENT</option>
+    </select>
+  </div>
+</div>  
+</body>
+</html>
+
+
+
+<script>
+  function handlePriorityChange(selectedPriority) {
+  const taskCard = document.getElementById('taskCard');
+  
+  if (selectedPriority === 'URGENT') {
+    // Add the specific styling class for urgent status
+    taskCard.classList.add('priority-urgent');
+  } else {
+    // Remove the class to revert back to default styling for LOW or MEDIUM
+    taskCard.classList.remove('priority-urgent');
+  }
+}
+</script>
